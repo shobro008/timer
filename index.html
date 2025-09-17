@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SIH’25 Countdown</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #0A4D8C, #1E90FF);
+      color: #fff;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      text-align: center;
+      padding: 50px;
+    }
+    h1 {
+      font-size: 32px;
+      margin-bottom: 20px;
+    }
+    #timer {
+      font-size: 60px;
+      font-weight: bold;
+      background: rgba(255,255,255,0.1);
+      padding: 20px 40px;
+      border-radius: 12px;
+      display: inline-block;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+    .closed {
+      font-size: 28px;
+      font-weight: 700;
+      color: #FFD700;
+      margin-top: 20px;
+      animation: fadeIn 2s ease-in forwards;
+    }
+    @keyframes fadeIn {
+      0% { opacity: 0; transform: scale(0.9); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <h1>⏳ SIH’25 Registration Countdown</h1>
+  <div id="timer">02:00</div>
+  <div id="message"></div>
+
+  <script>
+    let time = 120; // 2 minutes in seconds
+    const timerElement = document.getElementById('timer');
+    const messageElement = document.getElementById('message');
+
+    const countdown = setInterval(() => {
+      const minutes = Math.floor(time / 60);
+      const seconds = time % 60;
+      timerElement.textContent = 
+        `${minutes.toString().padStart(2,'0')}:${seconds.toString().padStart(2,'0')}`;
+      time--;
+
+      if (time < 0) {
+        clearInterval(countdown);
+        timerElement.style.display = 'none';
+        messageElement.innerHTML = '<div class="closed">🚫 Registration Closed</div>';
+      }
+    }, 1000);
+  </script>
+</body>
+</html>
